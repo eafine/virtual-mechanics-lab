@@ -189,7 +189,6 @@ st.write("---")
 st.subheader("2. Input Material Properties")
 
 if model_type == "Isotropic":
-    st.write("**Material: Structural Steel**")
     col1, col2 = st.columns(2)
     with col1:
         E = st.number_input("Young's Modulus E (MPa)",
@@ -199,7 +198,6 @@ if model_type == "Isotropic":
                             format="%.3f", min_value=0.0, max_value=0.5)
 
 elif model_type == "Orthotropic":
-    st.write("**Material: Unidirectional Carbon Fiber Composite**")
     col1, col2, col3 = st.columns(3)
     with col1:
         st.write("**x-direction (fiber)**")
@@ -218,7 +216,6 @@ elif model_type == "Orthotropic":
         Gyz = st.number_input("Gyz (MPa)", value=3500.0, format="%.1f")
 
 else:  # Anisotropic
-    st.write("**Material: Triclinic Crystal (21 independent constants)**")
     st.info("Enter stiffness matrix components in MPa")
 
     col1, col2, col3 = st.columns(3)
